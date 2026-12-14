@@ -73,7 +73,8 @@ The regression tests run a small plain journal bearing case stored in the reposi
    [mesh files from Zenodo](https://doi.org/10.5281/zenodo.19432407)
    (`Dimple.mat`, `Herringbone.mat` and `SawTooth.mat`). With the source zip,
    place them in the `data/publication/` folder. With the toolbox, place them
-   in a folder of your choice and pass it as `DataFolder` (see below).
+   in a folder of your choice and make it the current MATLAB folder (or pass
+   it as `DataFolder`, see below).
 2. Call `runEbFVM` with the geometry, analysis type, and convergence tolerance.
    For example, to run the thermal analysis with the tolerance used for the
    paper results:
@@ -86,7 +87,7 @@ The regression tests run a small plain journal bearing case stored in the reposi
    analysis type `"Isothermal"` or `"Thermal"`. Use `"Isothermal"` and a larger
    tolerance for faster runs. `runEbFVM` with no inputs runs the Dimple
    geometry, isothermal, with tolerance 1. To read the mesh files from another
-   folder (required with the toolbox), pass it as `DataFolder`, e.g.
+   folder, pass it as `DataFolder`, e.g.
    `runEbFVM("Dimple", "Thermal", 1E-3, DataFolder = "D:/meshes")`.
 
 ## Documentation
