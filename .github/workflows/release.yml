@@ -33,7 +33,7 @@ jobs:
         with:
           cache: true
       - name: Package the toolbox
-        uses: matlab-actions/run-build@v2
+        uses: matlab-actions/run-build@v3
         with:
           tasks: package("${{ steps.version.outputs.version }}")
       - name: Create GitHub release
