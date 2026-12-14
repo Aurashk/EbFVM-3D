@@ -70,7 +70,7 @@ jobs:
         uses: matlab-actions/setup-matlab@v3
         with:
           cache: true
-      - name: Package and test the toolbox
+      - name: Package the toolbox
         uses: matlab-actions/run-build@v3
         with:
           tasks: package
