@@ -69,4 +69,4 @@ function [BSGridCFD_3D] = Organise_fluidEnergy_EbFVM_cfdCoeffs(BSGridCFD_3D, BSM
     BSGridCFD_3D.calcMatrices.cfdCoeffs.B     = B;
     BSGridCFD_3D.calcMatrices.cfdCoeffs.B_BC  = B_BC;
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end

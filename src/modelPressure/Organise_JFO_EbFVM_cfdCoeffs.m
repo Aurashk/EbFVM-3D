@@ -83,4 +83,4 @@ function [BSGridCFD_2D] = Organise_JFO_EbFVM_cfdCoeffs(BSModels, BSGridCFD_2D)
     BSGridCFD_2D.calcMatrices.cfdCoeffs.B         = B;
     BSGridCFD_2D.calcMatrices.cfdCoeffs.B_BC      = B_BC;
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end

@@ -156,4 +156,4 @@ function [BSGridCFD_2D, BSGridCFD_3D] = GREcoeffs_Cartesian(BSModels, BSGridCFD_
     BSGridCFD_2D.nodes.cartesian.R2 = R2;
     BSGridCFD_2D.nodes.cartesian.R3 = R3;
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end

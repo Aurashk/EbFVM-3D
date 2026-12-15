@@ -33,4 +33,4 @@ function [problem] = brsola_createAuxiliar(problem)
     %% Update structure problem
     problem.auxiliar = auxiliar;
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end

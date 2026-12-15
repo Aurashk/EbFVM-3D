@@ -42,4 +42,4 @@ function [pHydro, thetaHydro] = sorSolver_FVMbE_JFO(pHydro, thetaHydro, JA, Ap_B
         end
     end
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end

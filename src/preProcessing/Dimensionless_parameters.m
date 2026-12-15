@@ -52,4 +52,4 @@ function [BSModels] = Dimensionless_parameters(BSModels)
     BSModels.modelBearing.dimensionless.df_P     = ((mi0 * OMEGA) * (2 * R * L) * (R / c) * (R) * OMEGA);
     BSModels.modelBearing.dimensionless.df_p_GRE = (mi0 * Uent * Rb) / (c^2);
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end

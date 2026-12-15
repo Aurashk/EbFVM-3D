@@ -31,4 +31,4 @@ function [problem] = nsoli_eisewal(problem)
     %% Update variables
     problem.options.etamax = etamax;
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end

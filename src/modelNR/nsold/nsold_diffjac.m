@@ -18,4 +18,4 @@ function [jac, funcEval] = nsold_diffjac(problem, xc, fc, funcEval)
         [jac(:, j), funcEval] = nsold_dirder(problem, xc, zz, fc, funcEval);
     end
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end

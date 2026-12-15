@@ -28,4 +28,4 @@ function [options] = nsold_createOptions()
     options.sigma1 = 0.5;
     options.maxarm = 20;
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end

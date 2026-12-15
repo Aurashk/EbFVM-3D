@@ -21,7 +21,7 @@ function [BSGridCFD_2D, BSGridCFD_3D] = Energy_EbFVM(BSModels, BSGridCFD_2D, BSG
     %% Update fluid thermal solution
     BSGridCFD_3D.nodes.T_fluid = T .* df_T;
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end
 
 function [Ap_sparce] = MRS2Sparce(Ap, JAp, nnodes)
     % *************************************************************************************************************************************************************
@@ -57,4 +57,4 @@ function [Ap_sparce] = MRS2Sparce(Ap, JAp, nnodes)
     %% Assemble sparse matrix
     Ap_sparce = sparse(r, c, s, nnodes, nnodes);
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end

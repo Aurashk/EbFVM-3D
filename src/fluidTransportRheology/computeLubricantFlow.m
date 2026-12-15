@@ -7,4 +7,4 @@ function [BSGridCFD_3D] = computeLubricantFlow(BSGridCFD_2D, BSGridCFD_3D, BSMod
     %% Update local kinematic of the lubricant film in curvilinear grid
     BSGridCFD_3D = updateCurvilinearFlow(BSGridCFD_2D, BSGridCFD_3D, BSModels);
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end

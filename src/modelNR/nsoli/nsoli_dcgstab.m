@@ -91,4 +91,4 @@ function [x, error, total_iters, exitflag, funcEval] = nsoli_dcgstab(problem, xc
         error       = [error, zeta];
     end
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end

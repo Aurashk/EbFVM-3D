@@ -104,4 +104,4 @@ function [InfoSim] = selectModeAnalysis(InfoSim)
     InfoSim.BSGridCFD.BSGridCFD_2D = BSGridCFD_2D;
     InfoSim.BSGridCFD.BSGridCFD_3D = BSGridCFD_3D;
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end

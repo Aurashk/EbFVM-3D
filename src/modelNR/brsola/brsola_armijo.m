@@ -87,4 +87,4 @@ function [problem] = brsola_armijo(problem)
     problem.auxiliar.exitflag    = exitflag;
     problem.auxiliar.funcEval    = funcEval;
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end

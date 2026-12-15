@@ -58,4 +58,4 @@ function [problem] = brsola_jbroyden(problem)
     problem.auxiliar.nbroy       = nbroy;
     problem.auxiliar.iteration   = itc;
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end

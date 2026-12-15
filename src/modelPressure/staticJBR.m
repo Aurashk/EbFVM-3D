@@ -75,4 +75,4 @@ function [BSModels, BSGridCFD_2D, BSGridCFD_3D] = staticJBR(BSModels, BSGridCFD_
             BSModels.modelLoads.momentY_j];
     [~, ~, ~] = solverRigidBody(problem_RB.x0);
 
-end % *************************************************************************************************************************************************************
+end

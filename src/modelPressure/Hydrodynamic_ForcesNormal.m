@@ -49,4 +49,4 @@ function [modelBearing] = Hydrodynamic_ForcesNormal(modelBearing, BSGridCFD_2D)
 
     modelBearing.results.hydrodynamic.W_b = norm([modelBearing.results.hydrodynamic.WX_b(1, 2) modelBearing.results.hydrodynamic.WY_b(1, 2) modelBearing.results.hydrodynamic.WZ_b(1, 2)]);
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end

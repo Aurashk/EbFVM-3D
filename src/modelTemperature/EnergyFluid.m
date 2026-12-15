@@ -54,4 +54,4 @@ function [gridCFDNodes_3D] = EnergyFluid(gridCFDNodes_2D, gridCFDNodes_3D, BSMod
     %% Calculate source term
     gridCFDNodes_3D.sT = -(Br .* mu ./ (H2H1.^3)) .* ((Gamma(:, 1)).^2 + (Gamma(:, 2) ./ rLXZ).^2);
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end

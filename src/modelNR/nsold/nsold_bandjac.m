@@ -48,4 +48,4 @@ function [jac, funcEval] = nsold_bandjac(problem, xc, fc, funcEval)
         end
     end
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end

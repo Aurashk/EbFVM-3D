@@ -23,4 +23,4 @@ function [options] = nsolver_createOptions(solverType)
             error('Unknown Newton''s solver');
     end
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end

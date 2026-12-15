@@ -40,4 +40,4 @@ function [lambdap] = brsola_parab3p(problem, lambdac, lambdam, ff0, ffc, ffm)
         lambdap = sigma1 * lambdac;
     end
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end

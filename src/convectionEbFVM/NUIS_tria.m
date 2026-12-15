@@ -52,4 +52,4 @@ function [AC] = NUIS_tria(qC)
         AC(receiver, donor) = AC(receiver, donor) + flux;
     end
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end

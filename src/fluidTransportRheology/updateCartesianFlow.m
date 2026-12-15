@@ -41,7 +41,7 @@ function [BSGridCFD_3D] = updateCartesianFlow(BSGridCFD_2D, BSGridCFD_3D, BSMode
     % Along the y direction
     BSGridCFD_3D.nodes.cartesianShearRate(:, 2) = (pHydro_grad(:, 2) .* (coords(:, 3) - (I1 ./ J1)) + (Vs ./ J1)) ./ BSGridCFD_3D.nodes.mu;
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end
 
 function [w] = cartesianZVelocity(BSModels, BSGridCFD_2D, BSGridCFD_3D)
     % *************************************************************************************************************************************************************
@@ -112,4 +112,4 @@ function [w] = cartesianZVelocity(BSModels, BSGridCFD_2D, BSGridCFD_3D)
     %% Extract velocity and exclude density
     w = w ./ BSGridCFD_3D.nodes.rho;
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end

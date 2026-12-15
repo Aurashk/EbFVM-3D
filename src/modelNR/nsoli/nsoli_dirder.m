@@ -40,4 +40,4 @@ function [z, funcEval] = nsoli_dirder(problem, xc, w, fc, funcEval)
     funcEval = funcEval + 1;
     z        = (f1 - fc) / epsnew;
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end

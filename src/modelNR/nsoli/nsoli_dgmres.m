@@ -110,4 +110,4 @@ function [x, error, total_iters, funcEval] = nsoli_dgmres(problem, xc, fc, xinit
     total_iters = k;
     x           = x + v(1:n, 1:k) * y;
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end

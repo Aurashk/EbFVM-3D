@@ -36,4 +36,4 @@ function [BSGridCFD_3D] = updateRheology(BSModels, BSGridCFD_2D, BSGridCFD_3D, p
             error('Unkown lubricant property');
     end
 
-end % *************************************************************************************************************************************************************
+end

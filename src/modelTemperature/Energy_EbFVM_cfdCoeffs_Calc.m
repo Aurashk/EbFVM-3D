@@ -53,4 +53,4 @@ function [At, B] = Energy_EbFVM_cfdCoeffs_Calc(At, B, nodesConnec, BD, BC, BS, p
 
     end
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end

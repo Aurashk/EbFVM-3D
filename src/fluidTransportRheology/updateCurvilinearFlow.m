@@ -55,4 +55,4 @@ function [BSGridCFD_3D] = updateCurvilinearFlow(BSGridCFD_2D, BSGridCFD_3D, BSMo
     % Y-direction
     BSGridCFD_3D.nodes.curvilinearShearRate(:, 2) = BSGridCFD_3D.nodes.cartesianShearRate(:, 2) .* scaling .* rLXZ;
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end

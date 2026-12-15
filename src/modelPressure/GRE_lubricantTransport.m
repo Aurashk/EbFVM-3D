@@ -53,4 +53,4 @@ function [gridCFDNodes] = GRE_lubricantTransport(BSModels, gridCFDNodes)
     %% Calculate temporal term
     gridCFDNodes.sT = zeros(size(gridCFDNodes.coords, 1), 1);
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end

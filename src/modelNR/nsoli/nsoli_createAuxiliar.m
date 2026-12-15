@@ -30,4 +30,4 @@ function [problem] = nsoli_createAuxiliar(problem)
     %% Update structure problem
     problem.auxiliar = auxiliar;
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end

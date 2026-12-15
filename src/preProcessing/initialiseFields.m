@@ -14,4 +14,4 @@ function BSGridCFD_3D = initialiseFields(BSGridCFD_2D, BSGridCFD_3D, BSModels)
     % Thermal properties
     BSGridCFD_3D.nodes.T_fluid = ones(numNodes_3D, 1, 1) .* BSModels.modelThermal.T_supply;
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end

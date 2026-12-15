@@ -15,4 +15,4 @@ function [BSModels] = updateSurfaceVelocity(BSModels)
     BSModels.modelSpeeds.Us = BSModels.modelSpeeds.Uj - BSModels.modelSpeeds.Ub;
     BSModels.modelSpeeds.Vs = BSModels.modelSpeeds.Vj - BSModels.modelSpeeds.Vb;
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end

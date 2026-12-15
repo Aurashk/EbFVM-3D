@@ -49,4 +49,4 @@ function [InfoSim] = runCase(geometry, analysisType, toleranceError, options)
     fprintf('     END SIMULATION  -  Time elapsed: %s s \n', num2str(tElapsed));
     fprintf('******************************************************************************* \n');
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end

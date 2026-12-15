@@ -43,4 +43,4 @@ function [BSGridCFD_2D, BSGridCFD_3D] = GRE_EbFVM(BSModels, BSGridCFD_2D, BSGrid
     BSGridCFD_2D.nodes.pHydro     = pHydro' .* BSModels.modelBearing.dimensionless.df_p_GRE ./ BSModels.modelBearing.dimensionless.df_p;
     BSGridCFD_2D.nodes.thetaHydro = thetaHydro';
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end

@@ -160,4 +160,4 @@ function [BSGridCFD_2D, BSGridCFD_3D] = GREcoeffs_Curvilinear(BSModels, BSGridCF
     BSGridCFD_2D.nodes.curvilinear.R2_bar = R2_bar;
     BSGridCFD_2D.nodes.curvilinear.R3_bar = R3_bar;
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end

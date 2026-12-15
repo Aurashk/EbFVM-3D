@@ -27,4 +27,4 @@ function [problem] = nsold_createOutput(problem)
     %% Update structure problem
     problem.output = output;
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end

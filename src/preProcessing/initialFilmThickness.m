@@ -31,4 +31,4 @@ function [BSGridCFD_2D, BSGridCFD_3D] = initialFilmThickness(BSGridCFD_2D, BSGri
         BSGridCFD_3D.nodes.coords((k - 1) * numNodes2D + 1:k * numNodes2D, :) = [coords2D, zDimensionless(k, :)'];
     end
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end

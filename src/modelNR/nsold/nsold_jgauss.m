@@ -54,4 +54,4 @@ function [problem] = nsold_jgauss(problem)
     problem.auxiliar.funcEval  = funcEval;
     problem.auxiliar.iteration = itc;
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end

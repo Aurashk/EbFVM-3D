@@ -49,4 +49,4 @@ function [modelBearing] = Hydrodynamic_MomentsNormal(modelBearing, BSGridCFD_2D)
 
     modelBearing.results.hydrodynamic.M_b = norm([modelBearing.results.hydrodynamic.MX_b(1, 2) modelBearing.results.hydrodynamic.MY_b(1, 2) modelBearing.results.hydrodynamic.MZ_b(1, 2)]);
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end

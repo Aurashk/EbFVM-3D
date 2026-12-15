@@ -101,4 +101,4 @@ function [x, error, total_iters, exitflag, funcEval] = nsoli_dtfqmr(problem, xc,
         total_iters        = k;
     end
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end

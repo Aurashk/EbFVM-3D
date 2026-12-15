@@ -57,4 +57,4 @@ function [problem] = nsoli(problem)
     fprintf('\t\t  %-+4.3f\t  %-+4.3e \n', [problem.output.x, problem.output.fval]');
     fprintf('\n');
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end

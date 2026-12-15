@@ -43,4 +43,4 @@ function [Ap, Atheta, B] = JFO_EbFVM_cfdCoeffs_Calc(Ap, Atheta, B, nodesConnec, 
 
     end
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end

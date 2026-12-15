@@ -57,4 +57,4 @@ function [AC] = NUIS_hexa(qC)
         AC(receiver, donor) = AC(receiver, donor) + flux;
     end
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end
