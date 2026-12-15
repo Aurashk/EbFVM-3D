@@ -12,8 +12,8 @@ function [InfoSim] = selectModeAnalysis(InfoSim)
             epsilon  = 1e-30;
             numIter  = 0;
             maxError = BSModels.numericalOptions.solverCoupling.toleranceError + 10;
-            while (maxError > BSModels.numericalOptions.solverCoupling.toleranceError) ...
-                    && (numIter < BSModels.numericalOptions.solverCoupling.maximumIterations)
+            while (maxError > BSModels.numericalOptions.solverCoupling.toleranceError) && ...
+                    (numIter < BSModels.numericalOptions.solverCoupling.maximumIterations)
                 % Auxiliary variables
                 numIter      = numIter + 1;
                 pHydroOLD    = BSGridCFD_2D.nodes.pHydro(:);
@@ -51,8 +51,8 @@ function [InfoSim] = selectModeAnalysis(InfoSim)
             epsilon  = 1e-30;
             numIter  = 0;
             maxError = BSModels.numericalOptions.solverCoupling.toleranceError + 10;
-            while (maxError > BSModels.numericalOptions.solverCoupling.toleranceError) ...
-                    && (numIter < BSModels.numericalOptions.solverCoupling.maximumIterations)
+            while (maxError > BSModels.numericalOptions.solverCoupling.toleranceError) && ...
+                    (numIter < BSModels.numericalOptions.solverCoupling.maximumIterations)
                 % Auxiliary variables
                 numIter      = numIter + 1;
                 pHydroOLD    = BSGridCFD_2D.nodes.pHydro(:);

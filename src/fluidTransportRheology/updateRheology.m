@@ -29,8 +29,8 @@ function [BSGridCFD_3D] = updateRheology(BSModels, BSGridCFD_2D, BSGridCFD_3D, p
             T                      = BSGridCFD_3D.nodes.T_fluid;
             p                      = repmat(BSGridCFD_2D.nodes.pHydro, BSGridCFD_3D.ExtrusionNodes.ZNodesFluid, 1) .* (BSModels.modelBearing.dimensionless.df_p);
             epsilon                = 6.5E-4;
-            BSGridCFD_3D.nodes.rho = rho_0 .* (1 + (0.6 * (p ./ 1E9) ./ (1 + (1.7 .* p ./ 1E9)))) ...
-                                    .* (1 - (epsilon .* ((T + 273) - (T_inlet + 273))));
+            BSGridCFD_3D.nodes.rho = rho_0 .* (1 + (0.6 * (p ./ 1E9) ./ (1 + (1.7 .* p ./ 1E9)))) .* ...
+                                    (1 - (epsilon .* ((T + 273) - (T_inlet + 273))));
 
         otherwise
             error('Unkown lubricant property');

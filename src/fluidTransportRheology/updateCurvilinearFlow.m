@@ -10,8 +10,8 @@ function [BSGridCFD_3D] = updateCurvilinearFlow(BSGridCFD_2D, BSGridCFD_3D, BSMo
     SRRy    = speeds.Vs / (speeds.Vent + eps);
     epsilon = pB.radialClearance / pB.bearingRadius;
     rLXZ    = pB.bearingRadius / (pB.bearingWidth / 2);
-    pHydro  = (repmat(BSGridCFD_2D.nodes.pHydro, BSGridCFD_3D.ExtrusionNodes.ZNodesFluid, 1) ...
-              .* BSModels.modelBearing.dimensionless.df_p) ./ BSModels.modelBearing.dimensionless.df_p_GRE;
+    pHydro  = (repmat(BSGridCFD_2D.nodes.pHydro, BSGridCFD_3D.ExtrusionNodes.ZNodesFluid, 1) .* ...
+              BSModels.modelBearing.dimensionless.df_p) ./ BSModels.modelBearing.dimensionless.df_p_GRE;
 
     %% Calculate gradients
     % Pressure gradients
@@ -44,9 +44,9 @@ function [BSGridCFD_3D] = updateCurvilinearFlow(BSGridCFD_2D, BSGridCFD_3D, BSMo
     % Y-direction
     BSGridCFD_3D.nodes.contravariantVelocity(:, 2) = BSGridCFD_3D.nodes.curvilinearVelocity(:, 2) .* H2H1 .* rLXZ;
     % Z-direction
-    BSGridCFD_3D.nodes.contravariantVelocity(:, 3) = BSGridCFD_3D.nodes.curvilinearVelocity(:, 3) ...
-                                                   - ((H2H1_grad(:, 1) .* BSGridCFD_3D.nodes.curvilinearVelocity(:, 1)) ...
-                                                   + (rLXZ .* H2H1_grad(:, 2) .* BSGridCFD_3D.nodes.curvilinearVelocity(:, 2))) .* coords(:, 3);
+    BSGridCFD_3D.nodes.contravariantVelocity(:, 3) = BSGridCFD_3D.nodes.curvilinearVelocity(:, 3) - ...
+                                                   ((H2H1_grad(:, 1) .* BSGridCFD_3D.nodes.curvilinearVelocity(:, 1)) + ...
+                                                   (rLXZ .* H2H1_grad(:, 2) .* BSGridCFD_3D.nodes.curvilinearVelocity(:, 2))) .* coords(:, 3);
 
     %% Curvilinear shear rate
     scaling = epsilon .* pB.bearingRadius .* H2H1 .* H2H1 ./ speeds.Uent;

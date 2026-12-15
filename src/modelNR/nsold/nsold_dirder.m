@@ -12,7 +12,7 @@ function [z, funcEval] = nsold_dirder(problem, xc, w, fc, funcEval)
     n        = problem.auxiliar.n;
     
 %% Scale the step
-    if (norm(w) == 0)
+    if norm(w) == 0
         z = zeros(n,1);
         return
     end
