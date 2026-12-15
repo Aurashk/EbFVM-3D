@@ -19,14 +19,17 @@ classdef (TestTags = {'Regression'}) RegressionTest < matlab.unittest.TestCase
     end
 
     methods (TestClassSetup)
+
         function addSourceToPath(testCase)
             testCase.applyFixture(matlab.unittest.fixtures.PathFixture( ...
                 fullfile(RegressionTest.repoRoot(), 'src'), ...
                 IncludingSubfolders = true));
         end
+
     end
 
     methods (Test)
+
         function matchesReference(testCase, analysisType)
             referenceFile = RegressionTest.referenceFile(analysisType);
             testCase.assertTrue(isfile(referenceFile), ...
@@ -41,9 +44,11 @@ classdef (TestTags = {'Regression'}) RegressionTest < matlab.unittest.TestCase
                     sprintf('%s: %s differs from the reference.', analysisType, name));
             end
         end
+
     end
 
     methods (Static)
+
         function results = runAndExtract(analysisType)
             % RUNANDEXTRACT Run the regression case and keep only the numbers compared in the test
             InfoSim = runCase(RegressionTest.Geometry, analysisType, ...
@@ -73,5 +78,6 @@ classdef (TestTags = {'Regression'}) RegressionTest < matlab.unittest.TestCase
         function root = repoRoot()
             root = fileparts(fileparts(mfilename('fullpath')));
         end
+
     end
 end

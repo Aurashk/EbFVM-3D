@@ -1,56 +1,56 @@
 function [problem] = brsola(problem)
-% Broyden's method solver globally convergent
-%
-% Parabolic line search via three point interpolation
-%
-% (Kelley, C.T., Solving Nonlinear Equations with Newton's Method, see item 4)
-%
-% Args:
-%     problem: data structure with the problem definition
-%
-% Returns:
-%     problem: updated data structure with the problem definition
-%
-% Note:
-%     C. T. Kelley, April 27, 2001. This code comes with no guarantee or warranty of any kind.
+    % Broyden's method solver globally convergent
+    %
+    % Parabolic line search via three point interpolation
+    %
+    % (Kelley, C.T., Solving Nonlinear Equations with Newton's Method, see item 4)
+    %
+    % Args:
+    %     problem: data structure with the problem definition
+    %
+    % Returns:
+    %     problem: updated data structure with the problem definition
+    %
+    % Note:
+    %     C. T. Kelley, April 27, 2001. This code comes with no guarantee or warranty of any kind.
 
-%% Update output
-    problem.output.iterHist(problem.auxiliar.iteration+1,:) = [problem.auxiliar.iteration, problem.auxiliar.funcEval, problem.auxiliar.fnrm, 0];
-    problem.output.xHist(problem.auxiliar.iteration+1,:)    = [problem.auxiliar.iteration, problem.auxiliar.xc'];
+    %% Update output
+    problem.output.iterHist(problem.auxiliar.iteration + 1, :) = [problem.auxiliar.iteration, problem.auxiliar.funcEval, problem.auxiliar.fnrm, 0];
+    problem.output.xHist(problem.auxiliar.iteration + 1, :)    = [problem.auxiliar.iteration, problem.auxiliar.xc'];
 
-%% Start display
+    %% Start display
     fprintf('\n Iteration \t\t Func-Eval \t\t Norm of f(x) \t\t Norm of step \n');
     fprintf('   %-d\t\t\t   %-d\t\t\t   %-4.3e\t\t   %-4.3e \n', problem.auxiliar.iteration, problem.auxiliar.funcEval, problem.auxiliar.fnrm, []);
-    
-%% Main iteration loop
-    while (problem.auxiliar.fnrm > problem.auxiliar.stop_tol && problem.auxiliar.iteration < problem.options.MaxIter && problem.auxiliar.exitflag == 1)
+
+    %% Main iteration loop
+    while problem.auxiliar.fnrm > problem.auxiliar.stop_tol && problem.auxiliar.iteration < problem.options.MaxIter && problem.auxiliar.exitflag == 1
         % Compute iteration step (direction)
-            problem = brsola_jbroyden(problem);
+        problem = brsola_jbroyden(problem);
         % Compute line search
-            problem = brsola_armijo(problem);
+        problem = brsola_armijo(problem);
         % Update output
-            problem.output.iterHist(problem.auxiliar.iteration+1,:) = [problem.auxiliar.iteration,problem.auxiliar.funcEval,problem.auxiliar.fnrm,norm(problem.auxiliar.step)];
-            problem.output.xHist(problem.auxiliar.iteration+1,:)    = [problem.auxiliar.iteration,problem.auxiliar.xc'];
+        problem.output.iterHist(problem.auxiliar.iteration + 1, :) = [problem.auxiliar.iteration, problem.auxiliar.funcEval, problem.auxiliar.fnrm, norm(problem.auxiliar.step)];
+        problem.output.xHist(problem.auxiliar.iteration + 1, :)    = [problem.auxiliar.iteration, problem.auxiliar.xc'];
         % Update display
-            fprintf('   %-d\t\t\t   %-d\t\t\t   %-4.3e\t\t   %-4.3e \n', problem.auxiliar.iteration, problem.auxiliar.funcEval, problem.auxiliar.fnrm, norm(problem.auxiliar.step));
+        fprintf('   %-d\t\t\t   %-d\t\t\t   %-4.3e\t\t   %-4.3e \n', problem.auxiliar.iteration, problem.auxiliar.funcEval, problem.auxiliar.fnrm, norm(problem.auxiliar.step));
     end
-    if (problem.auxiliar.iteration == problem.options.MaxIter && problem.auxiliar.fnrm > problem.auxiliar.stop_tol)
+    if problem.auxiliar.iteration == problem.options.MaxIter && problem.auxiliar.fnrm > problem.auxiliar.stop_tol
         problem.auxiliar.exitflag = 2;
     end
-    
-%% Organize output
+
+    %% Organize output
     problem.output.x          = problem.auxiliar.xc;
     problem.output.fval       = problem.auxiliar.fc;
     problem.output.iterations = problem.auxiliar.iteration;
     problem.output.funcEval   = problem.auxiliar.funcEval;
     problem.output.exitflag   = problem.auxiliar.exitflag;
-    problem.output.iterHist   = problem.output.iterHist(1:problem.auxiliar.iteration+1,:);
-    problem.output.xHist      = problem.output.xHist(1:problem.auxiliar.iteration+1,:);
-    
-%% Display final solution
+    problem.output.iterHist   = problem.output.iterHist(1:problem.auxiliar.iteration + 1, :);
+    problem.output.xHist      = problem.output.xHist(1:problem.auxiliar.iteration + 1, :);
+
+    %% Display final solution
     fprintf(problem.output.message{problem.output.exitflag});
     fprintf('\t\t x \t\t\t f(x) \n');
     fprintf('\t\t  %-+4.3f\t  %-+4.3e \n', [problem.output.x, problem.output.fval]');
     fprintf('\n');
-    
+
 end % *** END FUNCTION % **************************************************************************************************************************************

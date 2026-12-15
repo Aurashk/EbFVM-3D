@@ -1,35 +1,35 @@
 function [InfoSim] = runCase(geometry, analysisType, toleranceError, options)
-% *************************************************************************************************************************************************************
-%   RUNCASE:  Load and solve a 3D EbFVM simulation case without plotting the results
-%             (the mesh is plotted only if PlotMesh is true)
-%
-%   InfoSim = runCase(geometry, analysisType, toleranceError)
-%   InfoSim = runCase(..., DataFolder = folder, PlotMesh = true)
-%
-%   Inputs:
-%       geometry       - 'Dimple', 'Herringbone' or 'SawTooth' ('PlainJournal' for the regression tests)
-%       analysisType   - 'Isothermal' or 'Thermal'
-%       toleranceError - convergence tolerance of the coupled iterative procedure
-%       DataFolder     - folder containing the case MAT-file (default: data/publication in the repository root)
-%       PlotMesh       - plot the mesh after loading the case (default: false)
-%
-%   Output:
-%       InfoSim - simulation structure containing model data and results
-% *************************************************************************************************************************************************************
+    % *************************************************************************************************************************************************************
+    %   RUNCASE:  Load and solve a 3D EbFVM simulation case without plotting the results
+    %             (the mesh is plotted only if PlotMesh is true)
+    %
+    %   InfoSim = runCase(geometry, analysisType, toleranceError)
+    %   InfoSim = runCase(..., DataFolder = folder, PlotMesh = true)
+    %
+    %   Inputs:
+    %       geometry       - 'Dimple', 'Herringbone' or 'SawTooth' ('PlainJournal' for the regression tests)
+    %       analysisType   - 'Isothermal' or 'Thermal'
+    %       toleranceError - convergence tolerance of the coupled iterative procedure
+    %       DataFolder     - folder containing the case MAT-file (default: data/publication in the repository root)
+    %       PlotMesh       - plot the mesh after loading the case (default: false)
+    %
+    %   Output:
+    %       InfoSim - simulation structure containing model data and results
+    % *************************************************************************************************************************************************************
 
     arguments
         geometry
         analysisType
-        toleranceError (1,1) double
+        toleranceError (1, 1) double
         options.DataFolder {mustBeTextScalar, mustBeFolder} = fullfile(fileparts(fileparts(mfilename('fullpath'))), 'data', 'publication')
-        options.PlotMesh (1,1) logical = false
+        options.PlotMesh (1, 1) logical = false
     end
 
-%% Load simulation case from the data folder
+    %% Load simulation case from the data folder
     InfoSim = initialiseCase(geometry, analysisType, toleranceError, ...
                              DataFolder = options.DataFolder, PlotMesh = options.PlotMesh);
 
-%% Start simulation
+    %% Start simulation
     ticSimulation = tic;
     fprintf(' \n');
     fprintf('***************************************************  R U N   S I M U L A T I O N  **************************************************\n');
@@ -38,13 +38,13 @@ function [InfoSim] = runCase(geometry, analysisType, toleranceError, options)
     fprintf('************************************************************************************************************************************\n');
     fprintf(' \n');
 
-%% Precompute paramters
+    %% Precompute paramters
     InfoSim = PrecomputeFields(InfoSim);
 
-%% Initialise analysis
+    %% Initialise analysis
     InfoSim = selectModeAnalysis(InfoSim);
 
-%% End simulation
+    %% End simulation
     tElapsed = toc(ticSimulation);
     fprintf('     END SIMULATION  -  Time elapsed: %s s \n', num2str(tElapsed));
     fprintf('******************************************************************************* \n');
