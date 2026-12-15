@@ -34,7 +34,7 @@ or from the MATLAB command line::
 
   buildtool check
 
-The code analyser settings are defined in the ``codeAnalyserConfiguration.json`` file in
+The code analyser settings are defined in the ``codeAnalyzerConfiguration.json`` file in
 the project's root directory. The settings are based on MATLAB's `Coding Guidelines`_.
 
 
