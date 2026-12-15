@@ -9,3 +9,4 @@ regex_method_name: "([a-z][A-Z]*)+"  # camelCase
 suppress_rule: "naming_scripts"
 suppress_rule: "copyright_notice"
 align_round_brackets: false
+suppress_rule: "unicode"
