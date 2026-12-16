@@ -52,7 +52,7 @@ function runCodeIssues(context)
 
     % Raise an error, reporting the identified issues
     if ~isempty(issues)
-        errorStruct.message = 'Code Analyser identified issues.';
+        errorStruct.message = sprintf('Code Analyser identified %d issues.', height(issues));
         errorStruct.identifier = 'runCodeIssues:issuesFound';
         error(errorStruct);
     end
