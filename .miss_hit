@@ -1,12 +1,15 @@
 project_root
 
-# Informed by https://github.com/mathworks/MATLAB-Coding-Guidelines
-line_length: 120
-regex_parameter_name: "[a-z]+(_[a-z]+)*"  # snake_case
-regex_class_name: "([A-Z][a-z]*)+"  # UpperCamelCase
-regex_function_name: "([a-z][A-Z]*)+"  # camelCase
-regex_method_name: "([a-z][A-Z]*)+"  # camelCase
+# Defaults described at https://florianschanda.github.io/miss_hit/style_checker.html
+
+align_round_brackets: false
+suppress_rule: "line_length"
+suppress_rule: "unicode"
+
+# Would ideally follow a convention, but inconsistent use across mature codebase makes
+# this difficult to enforce at present
+suppress_rule: "naming_parameters"
+suppress_rule: "naming_classes"
+suppress_rule: "naming_functions"
 suppress_rule: "naming_scripts"
 suppress_rule: "copyright_notice"
-align_round_brackets: false
-suppress_rule: "unicode"
