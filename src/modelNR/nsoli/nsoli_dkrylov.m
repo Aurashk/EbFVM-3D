@@ -43,9 +43,9 @@ function [problem] = nsoli_dkrylov(problem)
             [direction, errstep, total_iters, funcEval] = nsoli_dgmres(problem, xc, fc, direction, funcEval);
         end
     elseif lmeth == 3             % Bi-CGSTAB
-        [direction, errstep, total_iters, exitflag, funcEval] = nsoli_dcgstab(problem, xc, fc, [], exitflag, funcEval);
+        [direction, errstep, ~, exitflag, funcEval] = nsoli_dcgstab(problem, xc, fc, [], exitflag, funcEval);
     elseif lmeth == 4             % TFQMR
-        [direction, errstep, total_iters, exitflag, funcEval] = nsoli_dtfqmr(problem, xc, fc, [], exitflag, funcEval);
+        [direction, errstep, ~, exitflag, funcEval] = nsoli_dtfqmr(problem, xc, fc, [], exitflag, funcEval);
     else
         error(' Unknown Krylov linear equation solver');
     end

@@ -1,4 +1,4 @@
-function [problem] = nsold_jgauss(problem)
+function problem = nsold_jgauss(problem)
     % Evaluate and factor the Jacobian with Gaussian Elimination
     %
     % (Kelley, C.T., Solving Nonlinear Equations with Newton's Method)
@@ -36,7 +36,7 @@ function [problem] = nsold_jgauss(problem)
                 [jac, funcEval] = nsold_diffjac(problem, xc, fc, funcEval);
             end
         else
-            [fv, jac] = feval(problem.fun, xc);
+            [~, jac] = feval(problem.fun, xc);
             funcEval = funcEval + 1;
         end
     end

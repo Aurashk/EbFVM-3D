@@ -75,7 +75,6 @@ function [sol, it_hist, ierr, x_hist] = brsola(x, f, tol, parms)
     rtol = tol(2);
     atol = tol(1);
     n = length(x);
-    fnrm = 1;
     itc = 0;
     nbroy = 0;
     %
@@ -88,7 +87,6 @@ function [sol, it_hist, ierr, x_hist] = brsola(x, f, tol, parms)
     it_histx(itc + 1, 1) = fnrm;
     it_histx(itc + 1, 2) = 0;
     it_histx(itc + 1, 3) = 0;
-    fnrmo = 1;
     stop_tol = atol + rtol * fnrm;
     outstat(itc + 1, :) = [itc fnrm 0 0];
     %
@@ -107,7 +105,6 @@ function [sol, it_hist, ierr, x_hist] = brsola(x, f, tol, parms)
     %
     % Set the initial step to -F, compute the step norm
     %
-    lambda = 1;
     stp(:, 1) = -fc;
     stp_nrm(1) = stp(:, 1)' * stp(:, 1);
     %

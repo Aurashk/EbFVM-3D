@@ -42,7 +42,6 @@ function [jac, funcEval] = nsold_bandjac(problem, xc, fc, funcEval)
         while ist <= n
             ilt              = il(ist);
             iht              = ih(ist);
-            m                = iht - ilt;
             jac(ilt:iht, ist) = dv(ilt:iht);
             ist              = delr(ist) + 1;
         end

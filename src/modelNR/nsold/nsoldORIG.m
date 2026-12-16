@@ -113,12 +113,9 @@ function [sol, it_hist, ierr, x_hist] = nsold(x, f, tol, parms)
     end
     rtol = tol(2);
     atol = tol(1);
-    it_hist = [];
-    n = length(x);
     if nargout == 4
         x_hist = x;
     end
-    fnrm = 1;
     itc = 0;
     %
     % evaluate f at the initial iterate
@@ -176,7 +173,7 @@ function [sol, it_hist, ierr, x_hist] = nsold(x, f, tol, parms)
         jac_age = jac_age + 1;
         xold = x;
         fold = f0;
-        [step, iarm, x, f0, armflag] = armijo(direction, x, f0, f, maxarm);
+        [step, iarm, ~, ~, armflag] = armijo(direction, x, f0, f, maxarm);
         %
         % If the line search fails and the Jacobian is old, update it.
         % If the Jacobian is fresh; you're dead.

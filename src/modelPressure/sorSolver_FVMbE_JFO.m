@@ -3,8 +3,6 @@ function [pHydro, thetaHydro] = sorSolver_FVMbE_JFO(pHydro, thetaHydro, JA, Ap_B
 
     %% Initialisation
     epsilon       = 1e-30;
-    convFlag      = false;
-    numIter       = 0;
     numNodes      = size(pHydro, 2);
     pHydroOLD     = pHydro;
     thetaHydroOLD = thetaHydro;
@@ -34,7 +32,6 @@ function [pHydro, thetaHydro] = sorSolver_FVMbE_JFO(pHydro, thetaHydro, JA, Ap_B
         maxError          = Error_pHydro + Error_dthetaHydro;
         % Check error
         if maxError <= tol
-            convFlag = true;
             return
         else
             pHydroOLD     = pHydro;
