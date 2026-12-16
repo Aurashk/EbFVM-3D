@@ -22,8 +22,8 @@ function plotMesh(InfoSim, geometryName)
           'LineWidth', 0.5);
 
     view(0, 90);
-    axis equal tight;
-    box on;
+    axis("equal", "tight");
+    box("on");
 
     title(sprintf('%s Mesh', geometryName), 'Interpreter', 'none', 'FontSize', 14);
     xlabel('$x$ (mm)', 'Interpreter', 'latex', 'FontSize', 14);

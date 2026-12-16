@@ -1,4 +1,4 @@
-function [] = PostProcessing(InfoSim)
+function PostProcessing(InfoSim)
     % Post-process and visualise solution fields
     %
     % This routine extracts the main 2D and mid-plane 3D solution variables,
@@ -92,7 +92,7 @@ function [] = PostProcessing(InfoSim)
 
         view(0, 90);
         colormap(cmap);
-        axis tight;
+        axis("tight");
 
         cb = colorbar;
         set(cb, 'TickLabelInterpreter', 'latex');
