@@ -1,4 +1,4 @@
-classdef (TestTags = {'Regression'}) RegressionTest < matlab.unittest.TestCase
+classdef (TestTags = ["Regression"]) RegressionTest < matlab.unittest.TestCase
     % REGRESSIONTEST Run the regression case and compare against the stored references
     %   Runs the coarse plain journal bearing case in data/regression with the
     %   isothermal and thermal analyses and compares the results with
@@ -15,7 +15,7 @@ classdef (TestTags = {'Regression'}) RegressionTest < matlab.unittest.TestCase
     end
 
     properties (TestParameter)
-        analysisType = {'Isothermal', 'Thermal'}
+        analysisType = {"Isothermal", "Thermal"}
     end
 
     methods (TestClassSetup)

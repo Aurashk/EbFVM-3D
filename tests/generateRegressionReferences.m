@@ -5,7 +5,7 @@ function generateRegressionReferences()
 
     addpath(genpath(fullfile(RegressionTest.repoRoot(), 'src')));
 
-    for analysisType = {'Isothermal', 'Thermal'}
+    for analysisType = ["Isothermal", "Thermal"]
         results = RegressionTest.runAndExtract(analysisType{1});
         file = RegressionTest.referenceFile(analysisType{1});
         save(file, 'results');
