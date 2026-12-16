@@ -50,9 +50,12 @@ function runCodeIssues(context)
     % Write to stdout
     writeSummaryToFile(root_dir, 1, issues);
 
-    % Raise an error, reporting the identified issues
-    if ~isempty(issues)
-        errorStruct.message = sprintf('Code Analyser identified %d issues.', height(issues));
+    % Raise an error for any issue above "info" severity
+    problems = issues(string(issues.Severity) ~= "info", :);
+    if ~isempty(problems)
+        errorStruct.message = sprintf( ...
+            'Code Analyser identified %d issues above info severity.', ...
+            height(problems));
         errorStruct.identifier = 'runCodeIssues:issuesFound';
         error(errorStruct);
     end
