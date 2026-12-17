@@ -1,22 +1,22 @@
 function InfoSim = initialiseCase(geometry, analysisType, toleranceError, options)
-% Load a saved simulation case and initialise the requested analysis settings
-%
-% Args:
-%     geometry: The name of the type of mesh geometry
-%     analysisType: The type of analysis to perform
-%     toleranceError: The numerical error tolerance
-%     DataFolder: Folder containing the case MAT-file (default: the current folder)
-%     PlotMesh: Plot the mesh after loading it (default: false)
-%
-% Returns:
-%     The simulation information struct
+    % Load a saved simulation case and initialise the requested analysis settings
+    %
+    % Args:
+    %     geometry: The name of the type of mesh geometry
+    %     analysisType: The type of analysis to perform
+    %     toleranceError: The numerical error tolerance
+    %     DataFolder: Folder containing the case MAT-file (default: the current folder)
+    %     PlotMesh: Plot the mesh after loading it (default: false)
+    %
+    % Returns:
+    %     The simulation information struct
 
     arguments
         geometry
         analysisType
         toleranceError
         options.DataFolder {mustBeTextScalar} = pwd
-        options.PlotMesh (1,1) logical = false
+        options.PlotMesh (1, 1) logical = false
     end
 
     [fileName, geometryName] = selectMatFile(geometry);
@@ -41,7 +41,7 @@ function InfoSim = initialiseCase(geometry, analysisType, toleranceError, option
 
     InfoSim = setCouplingTolerance(InfoSim, toleranceError);
 
-%% Display successful loading message
+    %% Display successful loading message
     fprintf('\n');
     fprintf('************************************************  L O A D I N G   C O M P L E T E D  ************************************************\n');
     fprintf('* Geometry Type       : %s\n', geometryName);
@@ -52,4 +52,4 @@ function InfoSim = initialiseCase(geometry, analysisType, toleranceError, option
     fprintf('************************************************************************************************************************************\n');
     fprintf('\n');
 
-end % *** END FUNCTION % **************************************************************************************************************************************
+end

@@ -1,24 +1,24 @@
 function [options] = brsola_createOptions()
-% Create structure collecting standard options for brsola algorithm
-%
-% Returns:
-%     options: data structure with standard options for brsola algorithm
+    % Create structure collecting standard options for brsola algorithm
+    %
+    % Returns:
+    %     options: data structure with standard options for brsola algorithm
 
-%% General options
+    %% General options
     options.Algorithm = 'newton-broyden';
     options.MaxIter   = 40;
 
-%% Tolerance options    
+    %% Tolerance options
     options.TolFunAbs = 1e-3;
     options.TolFunRel = 0;
 
-%% Jacobian calculation options
+    %% Jacobian calculation options
     options.maxdimBroyden  = 40;
-    
-%% Line search options    
+
+    %% Line search options
     options.alpha  = 1e-4;
     options.sigma0 = 0.1;
     options.sigma1 = 0.5;
     options.maxarm = 20;
-    
-end % *** END FUNCTION % **************************************************************************************************************************************
+
+end

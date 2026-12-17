@@ -1,37 +1,37 @@
 function [AC] = FWUS1_tria1(qC)
-% Calculate convective matrix considering the 1st-order Flow Weighted Upwind Scheme (FWUS)
-% used into the EbFVM discretisation for linear triangular elements
+    % Calculate convective matrix considering the 1st-order Flow Weighted Upwind Scheme (FWUS)
+    % used into the EbFVM discretisation for linear triangular elements
 
-%% Auxiliary variables
+    %% Auxiliary variables
     epsilon = 1e-30;
 
-%% Compute coefficient defining flow directions
+    %% Compute coefficient defining flow directions
     alphaC = (qC > 0);
 
-%% Compute local flow ratio
-    As      = [ 0               (1-alphaC(1))   alphaC(1)     ;
-                alphaC(2)       0               (1-alphaC(2)) ; 
-                (1-alphaC(3))   alphaC(3)       0            ];
+    %% Compute local flow ratio
+    As      = [0               (1 - alphaC(1))   alphaC(1)
+               alphaC(2)       0               (1 - alphaC(2))
+               (1 - alphaC(3))   alphaC(3)       0];
 
-    wp      = (As*qC)./(qC+epsilon);
-    lambdaC = max(min(wp,1),0);
+    wp      = (As * qC) ./ (qC + epsilon);
+    lambdaC = max(min(wp, 1), 0);
 
-%% Compute interpolation matrices
-    Bs = [ 1                             (-(1-alphaC(1))*lambdaC(1))   (-alphaC(1)*lambdaC(1))     ; 
-           (-alphaC(2)*lambdaC(2))       1                             (-(1-alphaC(2))*lambdaC(2)) ;
-           (-(1-alphaC(3))*lambdaC(3))   (-alphaC(3)*lambdaC(3))       1                          ];
+    %% Compute interpolation matrices
+    Bs = [1                             (-(1 - alphaC(1)) * lambdaC(1))   (-alphaC(1) * lambdaC(1))
+          (-alphaC(2) * lambdaC(2))       1                             (-(1 - alphaC(2)) * lambdaC(2))
+          (-(1 - alphaC(3)) * lambdaC(3))   (-alphaC(3) * lambdaC(3))       1];
 
-    Cs = [ (alphaC(1)*(1-lambdaC(1)))       ((1-alphaC(1))*(1-lambdaC(1)))   0                              ; 
-           0                                (alphaC(2)*(1-lambdaC(2)))       ((1-alphaC(2))*(1-lambdaC(2))) ;
-           ((1-alphaC(3))*(1-lambdaC(3)))   0                                (alphaC(3)*(1-lambdaC(3)))    ];
+    Cs = [(alphaC(1) * (1 - lambdaC(1)))       ((1 - alphaC(1)) * (1 - lambdaC(1)))   0
+          0                                (alphaC(2) * (1 - lambdaC(2)))       ((1 - alphaC(2)) * (1 - lambdaC(2)))
+          ((1 - alphaC(3)) * (1 - lambdaC(3)))   0                                (alphaC(3) * (1 - lambdaC(3)))];
 
-    Ds = [  1    0   -1  ; 
-           -1    1    0  ;
-            0   -1    1 ];
+    Ds = [1    0   -1
+          -1    1    0
+          0   -1    1];
 
-   IM = (Bs\Cs);
+    IM = (Bs \ Cs);
 
-%% Calculate convective matrix
-    AC = (Ds)*(diag(qC))*(IM);
-    
-end % *** END FUNCTION % **************************************************************************************************************************************
+    %% Calculate convective matrix
+    AC = (Ds) * (diag(qC)) * (IM);
+
+end

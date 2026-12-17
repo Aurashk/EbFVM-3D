@@ -1,18 +1,18 @@
 function [problem] = brsola_armijo(problem)
-% Compute the step length with the three point parabolic model
-%
-% (Kelley, C.T., Solving Nonlinear Equations with Newton's Method)
-%
-% Args:
-%     problem: data structure with the problem definition
-%
-% Returns:
-%     problem: updated data structure with the problem definition
-%
-% Note:
-%     C. T. Kelley, April 1, 2003. This code comes with no guarantee or warranty of any kind.
+    % Compute the step length with the three point parabolic model
+    %
+    % (Kelley, C.T., Solving Nonlinear Equations with Newton's Method)
+    %
+    % Args:
+    %     problem: data structure with the problem definition
+    %
+    % Returns:
+    %     problem: updated data structure with the problem definition
+    %
+    % Note:
+    %     C. T. Kelley, April 1, 2003. This code comes with no guarantee or warranty of any kind.
 
-%% Auxilar variables
+    %% Auxilar variables
     xc          = problem.auxiliar.xc;
     fc          = problem.auxiliar.fc;
     step        = problem.auxiliar.step;
@@ -22,62 +22,62 @@ function [problem] = brsola_armijo(problem)
     exitflag    = problem.auxiliar.exitflag;
     funcEval    = problem.auxiliar.funcEval;
 
-%% Internal control parameters
+    %% Internal control parameters
     alpha  = problem.options.alpha;
     sigma1 = problem.options.sigma1;
     maxarm = problem.options.maxarm;
 
-%% Auxiliar and initilize variables
+    %% Auxiliar and initilize variables
     lambda   = 1;
     lamm     = 1;
     lamc     = lambda;
     iarm     = 0;
-    step     = feval(problem.funConstr, step(:,nbroy), xc);
-    xt       = xc + lambda*step(:,nbroy);
-    ft       = feval(problem.fun,xt);
+    step     = feval(problem.funConstr, step(:, nbroy), xc);
+    xt       = xc + lambda * step(:, nbroy);
+    ft       = feval(problem.fun, xt);
     funcEval = funcEval + 1;
     nft      = norm(ft);
     nf0      = norm(fc);
-    ff0      = nf0*nf0;
-    ffc      = nft*nft;
-    ffm      = nft*nft;
+    ff0      = nf0 * nf0;
+    ffc      = nft * nft;
+    ffm      = nft * nft;
 
-%% Compute line search
-    while (nft >= (1 - alpha*lambda) * nf0)
+    %% Compute line search
+    while nft >= (1 - alpha * lambda) * nf0
         % Apply the three point parabolic model.
-            if (iarm == 0)
-                lambda = sigma1*lambda;
-            else
-                lambda = nsold_parab3p(problem, lamc, lamm, ff0, ffc, ffm);
-            end
+        if iarm == 0
+            lambda = sigma1 * lambda;
+        else
+            lambda = nsold_parab3p(problem, lamc, lamm, ff0, ffc, ffm);
+        end
         % Update xc; keep the books on lambda
-            xt = xc + lambda*step(:,nbroy);
-            lamm = lamc;
-            lamc = lambda;
+        xt = xc + lambda * step(:, nbroy);
+        lamm = lamc;
+        lamc = lambda;
         % Keep the books on the function norms.
-            ft       = feval(problem.fun,xt);
-            funcEval = funcEval + 1;
-            nft      = norm(ft);
-            ffm      = ffc;
-            ffc      = nft*nft;
-            iarm     = iarm+1;
-            if (iarm > maxarm)
-                fprintf('   Line search failure  \n');
-                xt = xc;
-                ft = fc;
-                exitflag = 3;
-                break;
-            end
+        ft       = feval(problem.fun, xt);
+        funcEval = funcEval + 1;
+        nft      = norm(ft);
+        ffm      = ffc;
+        ffc      = nft * nft;
+        iarm     = iarm + 1;
+        if iarm > maxarm
+            fprintf('   Line search failure  \n');
+            xt = xc;
+            ft = fc;
+            exitflag = 3;
+            break
+        end
     end
-    
-%% Modify the step and step norm if needed to reflect the line search
+
+    %% Modify the step and step norm if needed to reflect the line search
     lambda_hist(nbroy) = lambda;
-    if (lambda ~= 1)
-         step(:,nbroy)    = lambda*step(:,nbroy);
-         step_norm(nbroy) = lambda*lambda*step_norm(nbroy);
+    if lambda ~= 1
+        step(:, nbroy)    = lambda * step(:, nbroy);
+        step_norm(nbroy) = lambda * lambda * step_norm(nbroy);
     end
-    
-%% Update variables    
+
+    %% Update variables
     problem.auxiliar.fnrm       = norm(ft);
     problem.auxiliar.xc          = xt;
     problem.auxiliar.fc          = ft;
@@ -86,5 +86,5 @@ function [problem] = brsola_armijo(problem)
     problem.auxiliar.lambda_hist = lambda_hist;
     problem.auxiliar.exitflag    = exitflag;
     problem.auxiliar.funcEval    = funcEval;
-    
-end % *** END FUNCTION % **************************************************************************************************************************************
+
+end
