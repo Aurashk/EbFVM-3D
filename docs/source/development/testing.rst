@@ -59,4 +59,3 @@ solver or changing the model, regenerate the references:
 
 Do not regenerate the references only to make a failing test pass without knowing why
 the results changed.
-
