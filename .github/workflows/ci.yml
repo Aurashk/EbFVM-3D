@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qa:
+    name: Run QA checks
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Install development dependencies
+        uses: ./.github/actions/setup-python
+      - name: Set up MATLAB
+        uses: matlab-actions/setup-matlab@v3
+        with:
+          cache: true
+      - name: Run MATLAB code analyser
+        continue-on-error: true
+        uses: matlab-actions/run-build@v3
+        with:
+          tasks: check
+          generate-summary: true
+      - name: Append code analyser results to output
+        if: always() && hashFiles('code-issues/results.md') != ''
+        run: cat code-issues/results.md >> $GITHUB_STEP_SUMMARY
+      - name: Run pre-commit hooks  # don't re-run code analyser
+        shell: bash
+        run: SKIP=codeIssues pre-commit run --all-files --show-diff-on-failure
+  test:
+    name: Run test suite
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up MATLAB
+        uses: matlab-actions/setup-matlab@v3
+        with:
+          cache: true
+      - name: Run MATLAB unit and regression tests
+        uses: matlab-actions/run-build@v3
+        with:
+          tasks: test-unit test-regression
+          generate-summary: true
