@@ -63,7 +63,11 @@ matlab -batch "buildtool test-unit test-regression"
 The build tool command accepts single or multiple test targets. E.g.
 `buildtool test-unit`.
 
-The regression tests run a small plain journal bearing case stored in the repository (`data/regression/PlainJournal_Coarse.mat`) with the isothermal and thermal analyses. See the [testing guide](https://ardahs.github.io/EbFVM-3D/development/testing.html) for details.
+The regression tests run a small plain journal bearing case stored in the
+repository (`data/regression/PlainJournal_Coarse.mat`) with the isothermal and
+thermal analyses. See the
+[testing guide](https://ardahs.github.io/EbFVM-3D/development/testing.html)
+for details.
 
 ### Run a simulation
 
