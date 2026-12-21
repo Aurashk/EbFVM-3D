@@ -17,7 +17,7 @@ test class.
 Code coverage
 -------------
 
-To measure how much of the code in ``src/`` the tests run::
+To measure how much of the code in ``src/`` the tests cover, run::
 
   buildtool coverage
 
