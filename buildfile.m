@@ -19,11 +19,10 @@ function plan = buildfile
     plan("test-regression") = TestTask("tests", Tag = "Regression");
     plan("test-regression").Description = "Run the regression tests";
 
+    coverage_results = ["code-coverage/results.xml", "code-coverage/html/index.html"];
     plan("coverage") = TestTask("tests", ...
         SourceFiles = "src", ...
-        CodeCoverageResults = [ ...
-            "code-coverage/results.xml", ...
-            "code-coverage/html/index.html"]);
+        CodeCoverageResults = coverage_results);
     plan("coverage").Description = "Run all tests and write a coverage report";
 end
 
