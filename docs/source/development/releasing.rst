@@ -12,11 +12,12 @@ Releases are created on GitHub, and a workflow then adds the toolbox to them:
 
 Publishing the release starts the release workflow (``.github/workflows/release.yml``).
 It runs the CI checks, builds the toolbox with the version from the tag (e.g. 1.2.3) and
-attaches ``EbFVM-3D.mltbx`` to the release. GitHub adds the source zip for the tag
-automatically. The workflow fails, and no toolbox is attached, if the tag is not on the
-``main`` branch or does not have the form ``v1.2.3``. A re-run from the **Actions** tab
-builds the same tagged commit again, so it only helps with temporary failures. Otherwise,
-delete the release and its tag, fix the problem and create the release again.
+attaches it to the release as ``EbFVM-3D-v1.2.3.mltbx``. GitHub adds the source zip for
+the tag automatically. The workflow fails, and no toolbox is attached, if the tag is not
+on the ``main`` branch or does not have the form ``v1.2.3``. A re-run from the
+**Actions** tab builds the same tagged commit again, so it only helps with temporary
+failures. Otherwise, delete the release and its tag, fix the problem and create the
+release again.
 
 To build the toolbox locally, run ``buildtool package`` (version 0.0.0) or
 ``buildtool package("1.2.3")``. The toolbox is written to ``release/EbFVM-3D.mltbx``.

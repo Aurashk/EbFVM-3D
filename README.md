@@ -28,11 +28,11 @@ Make sure you have MATLAB installed. R2023b+ is recommended.
 Each [GitHub release](https://github.com/ardahs/EbFVM-3D/releases) provides
 the code in two forms:
 
-- **MATLAB toolbox:** download `EbFVM-3D.mltbx` from the release assets and
-  double-click it to install, or run:
+- **MATLAB toolbox:** download `EbFVM-3D-v1.2.3.mltbx` (for version 1.2.3)
+  from the release assets and double-click it to install, or run:
 
   ```matlab
-  matlab.addons.install("EbFVM-3D.mltbx")
+  matlab.addons.install("EbFVM-3D-v1.2.3.mltbx")
   ```
 
   This puts `runEbFVM` and the functions in `src/` on the MATLAB path, so they

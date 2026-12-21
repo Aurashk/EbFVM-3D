@@ -13,6 +13,7 @@ jobs:
   release:
     name: Attach toolbox to release
     needs: checks
+    timeout-minutes: 10
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -38,6 +39,9 @@ jobs:
           tasks: package("${{ steps.version.outputs.version }}")
       - name: Upload toolbox to the release
         shell: bash
-        run: gh release upload "$GITHUB_REF_NAME" release/EbFVM-3D.mltbx --clobber
+        run: |
+          asset="release/EbFVM-3D-${GITHUB_REF_NAME}.mltbx"
+          mv release/EbFVM-3D.mltbx "$asset"
+          gh release upload "$GITHUB_REF_NAME" "$asset" --clobber
         env:
           GH_TOKEN: ${{ github.token }}
