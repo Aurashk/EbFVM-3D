@@ -2,6 +2,8 @@
 
 # 3-D Element-based Finite Volume Method (EbFVM) for Interfacial Transport Dynamics
 
+[![Coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/ardahs/EbFVM-3D/badges/coverage.json)](https://github.com/ardahs/EbFVM-3D/actions/workflows/ci.yml?query=branch%3Amain)
+
 ## Overview
 
 This repository contains the MATLAB implementation of a three-dimensional

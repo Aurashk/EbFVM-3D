@@ -1,0 +1,58 @@
+name: Coverage badge
+
+# Updates the coverage badge after CI passes on main. This is a separate workflow so CI
+# itself only needs read access (it is also called from the release workflow).
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+jobs:
+  badge:
+    name: Update coverage badge
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download code coverage report
+        uses: actions/download-artifact@v8
+        with:
+          name: code-coverage
+          path: code-coverage
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - name: Write badge data
+        shell: python
+        run: |
+          import json
+          import xml.etree.ElementTree as ET
+
+          rate = float(ET.parse("code-coverage/results.xml").getroot().get("line-rate"))
+          percent = round(100 * rate)
+          colours = [(90, "brightgreen"), (75, "green"), (60, "yellow"), (40, "orange")]
+          colour = next((c for limit, c in colours if percent >= limit), "red")
+          badge = {"schemaVersion": 1, "label": "coverage", "message": f"{percent}%", "color": colour}
+          with open("coverage.json", "w") as f:
+              json.dump(badge, f)
+          print(badge)
+      - name: Publish badge data to the badges branch
+        shell: bash
+        run: |
+          mkdir badges && mv coverage.json badges/ && cd badges
+          git init -q -b badges
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add coverage.json
+          git commit -q -m "Update coverage badge for ${HEAD_SHA}"
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" badges
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}

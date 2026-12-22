@@ -11,7 +11,7 @@ or from a terminal::
   matlab -batch "buildtool test-unit test-regression"
 
 Either task can also be run on its own, e.g. ``buildtool test-unit``. Tests are assigned
-to a task by their tag: ``TestTags = {'Unit'}`` or ``TestTags = {'Regression'}`` on the
+to a task by their tag: ``TestTags = ["Unit"]`` or ``TestTags = ["Regression"]`` on the
 test class.
 
 Code coverage
@@ -26,6 +26,13 @@ XML format to ``code-coverage/results.xml``. It also writes an HTML report to
 ``code-coverage/html/index.html``: open it in a browser to see the coverage of each file
 and which lines the tests ran.
 
+The CI workflow runs ``buildtool coverage`` on every push to ``main`` and every pull
+request. Its run summary shows the coverage of each file, and the full report (XML and
+HTML) can be downloaded as the ``code-coverage`` artifact. When CI passes on ``main``, the
+coverage badge workflow (``.github/workflows/coverage-badge.yml``) writes the total line
+coverage to ``coverage.json`` on the ``badges`` branch, which the badge in the README
+reads.
+
 Regression tests
 ----------------
 
@@ -37,8 +44,8 @@ references in ``tests/reference/``. The compared values are the converged ``Xr``
 ``T_fluid`` and ``mu`` fields, with a relative tolerance of ``1e-6``.
 
 The case is read from ``data/regression/PlainJournal_Coarse.mat``, which is stored in
-the repository. It is a coarse mesh (25 x 8 elements in the film plane, 10 layers across
-the film; R = 30 mm, L = 80 mm, c = 20 um).
+the repository. It is a coarse mesh (25 × 8 elements in the film plane, 10 layers across
+the film; :math:`R=30\mathrm{mm}`, :math:`L=80\mathrm{mm}`, :math:`c=20\mu\mathrm{m}`).
 
 The references are the output of the code at the time they were generated. They detect
 changes in the results, but they are not checked against the values in the paper.
