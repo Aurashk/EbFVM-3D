@@ -27,11 +27,13 @@ XML format to ``code-coverage/results.xml``. It also writes an HTML report to
 and which lines the tests ran.
 
 The CI workflow runs ``buildtool coverage`` on every push to ``main`` and every pull
-request. Its run summary shows the coverage of each folder and file, and the full report
-(XML and HTML) can be downloaded as the ``code-coverage`` artifact. When CI passes on
-``main``, the coverage badge workflow (``.github/workflows/coverage-badge.yml``) writes
-the total line coverage to ``coverage.json`` on the ``badges`` branch, which the badge in
-the README reads.
+request. It summarises the report with
+`ReportGenerator <https://github.com/danielpalme/ReportGenerator-GitHub-Action>`_: the
+run summary shows the coverage of each file, and the full report (XML and HTML) can be
+downloaded as the ``code-coverage`` artifact. ReportGenerator also makes the coverage
+badge. When CI passes on ``main``, the coverage badge workflow
+(``.github/workflows/coverage-badge.yml``) copies it to ``coverage.svg`` on the
+``badges`` branch, which the README shows.
 
 Regression tests
 ----------------

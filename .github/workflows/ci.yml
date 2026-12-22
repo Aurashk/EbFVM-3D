@@ -57,42 +57,16 @@ jobs:
         with:
           tasks: coverage
           generate-summary: true
-      - name: Append code coverage to output
+      - name: Summarise code coverage
         if: always() && hashFiles('code-coverage/results.xml') != ''
-        shell: python
-        run: |
-          import os
-          import posixpath
-          import xml.etree.ElementTree as ET
-          from collections import defaultdict
-
-          root = ET.parse("code-coverage/results.xml").getroot()
-          files = defaultdict(lambda: [0, 0])  # filename -> [covered, total]
-          for cls in root.iter("class"):
-              for line in cls.iter("line"):
-                  counts = files["src/" + cls.get("filename")]
-                  counts[0] += int(line.get("hits")) > 0
-                  counts[1] += 1
-          folders = defaultdict(lambda: [0, 0])
-          for name, (covered, total) in files.items():
-              folders[posixpath.dirname(name)][0] += covered
-              folders[posixpath.dirname(name)][1] += total
-
-          def row(name, covered, total):
-              percent = 100 * covered / total if total else 100
-              return f"| `{name}` | {covered} / {total} | {percent:.0f}% |"
-
-          covered = sum(c for c, _ in files.values())
-          total = sum(t for _, t in files.values())
-          lines = ["# Code coverage", "", f"**Total line coverage: {100 * covered / total:.1f}%** ({covered} / {total} lines)", ""]
-          lines += ["| Folder | Lines covered | Coverage |", "|---|---|---|"]
-          lines += [row(name, *folders[name]) for name in sorted(folders)]
-          lines += ["", "<details><summary>Coverage by file</summary>", ""]
-          lines += ["| File | Lines covered | Coverage |", "|---|---|---|"]
-          lines += [row(name, *files[name]) for name in sorted(files)]
-          lines += ["", "</details>", ""]
-          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
-              f.write("\n".join(lines))
+        uses: danielpalme/ReportGenerator-GitHub-Action@5.6.3
+        with:
+          reports: code-coverage/results.xml
+          targetdir: code-coverage/summary
+          reporttypes: MarkdownSummaryGithub;Badges
+      - name: Append code coverage to output
+        if: always() && hashFiles('code-coverage/summary/SummaryGithub.md') != ''
+        run: cat code-coverage/summary/SummaryGithub.md >> $GITHUB_STEP_SUMMARY
       - name: Upload code coverage report
         if: always() && hashFiles('code-coverage/results.xml') != ''
         uses: actions/upload-artifact@v7
